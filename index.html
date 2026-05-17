@@ -1,12 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What Up Fools</title>
-  </head>
-  <body>
-    <h1>What Up Fools</h1>
-    <p>This is my first website. Still figuring this out.</p>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Up Fools</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 680px;
+    min-height: 100vh;
+    background: #0d0d1a;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    overflow: hidden;
+  }
+
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.18) 3px,
+      rgba(0,0,0,0.18) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .vhs-bar {
+    position: absolute;
+    left: 0; right: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+    animation: vhsbar 8s linear infinite;
+    z-index: 11;
+  }
+
+  @keyframes vhsbar {
+    0% { top: -3px; opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 0.6; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .corner {
+    position: absolute;
+    font-family: 'VT323', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    z-index: 12;
+  }
+  .corner.tl { top: 14px; left: 18px; }
+  .corner.tr { top: 14px; right: 18px; color: #c0392b; letter-spacing: 2px; }
+  .corner.bl { bottom: 14px; left: 18px; }
+  .corner.br { bottom: 14px; right: 18px; }
+
+  .rec-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #c0392b;
+    margin-right: 5px;
+    animation: blink 1.2s step-start infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    width: 100%;
+  }
+
+  .label {
+    font-family: 'VT323', monospace;
+    font-size: 14px;
+    color: rgba(180,220,255,0.5);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .name {
+    font-family: 'VT323', monospace;
+    font-size: clamp(52px, 10vw, 88px);
+    color: #e8e0d0;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-shadow:
+      2px 0 0 rgba(255,80,80,0.4),
+      -2px 0 0 rgba(80,200,255,0.4);
+    animation: glitch 6s infinite;
+    margin-bottom: 0.5rem;
+  }
+
+  @keyframes glitch {
+    0%, 92%, 100% {
+      text-shadow: 2px 0 0 rgba(255,80,80,0.4), -2px 0 0 rgba(80,200,255,0.4);
+      transform: none;
+    }
+    93% {
+      text-shadow: 4px 0 0 rgba(255,80,80,0.8), -4px 0 0 rgba(80,200,255,0.8);
+      transform: skewX(-1deg) translateX(2px);
+    }
+    94% {
+      text-shadow: -3px 0 0 rgba(255,80,80,0.6), 3px 0 0 rgba(80,200,255,0.6);
+      transform: skewX(1deg) translateX(-1px);
+    }
+    95% {
+      text-shadow: 2px 0 0 rgba(255,80,80,0.4), -2px 0 0 rgba(80,200,255,0.4);
+      transform: none;
+    }
+  }
+
+  .divider {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(180,220,255,0.4), transparent);
+    margin: 1.2rem auto;
+  }
+
+  .tagline {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    color: rgba(180,220,255,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .tape-counter {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 3px;
+    margin-top: 2.5rem;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .counter-num {
+    color: rgba(180,220,255,0.35);
+  }
+
+  .vhs-stripe {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: repeating-linear-gradient(
+      to right,
+      #1a0000 0px, #1a0000 2px,
+      #000510 2px, #000510 4px
+    );
+    opacity: 0.3;
+    z-index: 2;
+  }
+
+  .top-stripe {
+    top: 0; bottom: auto;
+    height: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="scanlines"></div>
+  <div class="vhs-bar"></div>
+  <div class="vhs-stripe top-stripe"></div>
+  <div class="vhs-stripe"></div>
+
+  <div class="corner tl">SP · HI-FI</div>
+  <div class="corner tr"><span class="rec-dot"></span>REC</div>
+  <div class="corner bl">CH 03</div>
+  <div class="corner br" id="timestamp">00:00:00</div>
+
+  <div class="content">
+    <div class="label">&#9654;&nbsp;&nbsp;now playing</div>
+    <div class="name">CHRIS<br>RUSSELL</div>
+    <div class="divider"></div>
+    <div class="tagline">whatupfools.com</div>
+    <div class="tape-counter">TAPE <span class="counter-num">001</span> &nbsp;|&nbsp; SIDE A</div>
+  </div>
+</div>
+
+<script>
+  const ts = document.getElementById('timestamp');
+  let s = 0;
+  setInterval(() => {
+    s++;
+    const h = String(Math.floor(s/3600)).padStart(2,'0');
+    const m = String(Math.floor((s%3600)/60)).padStart(2,'0');
+    const sec = String(s%60).padStart(2,'0');
+    ts.textContent = h+':'+m+':'+sec;
+  }, 1000);
+</script>
+</body>
 </html>
